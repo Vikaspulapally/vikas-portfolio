@@ -1,0 +1,7 @@
+{
+  "name": "vikas-pulapally-portfolio",
+  "private": true,
+  "scripts": {
+    "validate": "node validate.mjs"
+  }
+}
