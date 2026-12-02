@@ -1,7 +1,7 @@
 const initialState = {
   products: [
     { id: "milk", name: "Milk", unit: "cartons", quantity: 12, lowAt: 2, role: "Product and ingredient" },
-    { id: "ice-cream", name: "Ice cream", unit: "tubs", quantity: 16, lowAt: 1, role: "Product and ingredient" }
+    { id: "ice-cream", name: "Ice cream", unit: "tubs", quantity: 10, lowAt: 1, role: "Product and ingredient" }
   ],
   recipes: [],
   schedules: [],
@@ -17,6 +17,12 @@ const initialState = {
       title: "Example delivery received",
       details: "10 milk cartons and 15 ice-cream tubs received.",
       changes: { milk: 10, "ice-cream": 15 }
+    },
+    {
+      kind: "adjustment",
+      title: "Example stock count adjustment",
+      details: "Ice cream counted at 10 tubs; a 6-tub adjustment reconciles the recorded activity.",
+      changes: { "ice-cream": -6 }
     }
   ]
 };
@@ -154,7 +160,7 @@ function renderMovements() {
     const mark = document.createElement("span");
     mark.className = "activity-mark";
     mark.setAttribute("aria-hidden", "true");
-    mark.textContent = movement.kind === "sale" ? "−" : "+";
+    mark.textContent = movement.kind === "sale" ? "−" : movement.kind === "adjustment" ? "=" : "+";
     const content = document.createElement("span");
     const title = document.createElement("span");
     title.className = "activity-title";
